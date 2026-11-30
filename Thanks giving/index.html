@@ -1,16 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
 
-100%
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,7 +23,7 @@
       padding: 24px;
       border-radius: 14px;
       /* TODO 3: Align the header text to the center */
-      text-align: I am thankful for;
+      text-align: center;
     }
 
     .card {
@@ -42,7 +31,7 @@
       padding: 22px;
       margin-top: 20px;
       /* TODO 4: Round the corners of each card (try 12px) */
-      border-radius: 4444;
+      border-radius: 12px;
       border-left: 6px solid #2c7a7b;
     }
 
@@ -79,7 +68,7 @@
 
   <header>
     <!-- TODO 6: Wrap the main title inside <h1> and </h1> tags -->
-    ____ My Gratitude & Thankfulness Journal ____
+    <h1> My Gratitude & Thankfulness Journal </h1>
     <p>Fill out your journal below, then click the button to generate your Showcase Page!</p>
   </header>
 
@@ -88,7 +77,7 @@
       <h2>About Me & Page Style</h2>
       <label for="studentName">Student Name:</label>
       <!-- TODO 7: Set type="text" inside the input tag below -->
-      <input type="_____" id="studentName" required placeholder="Type your name here...">
+      <input type="text" id="studentName" required placeholder="Type your name here...">
 
       <label for="cardTheme">Choose a Color Theme for Your Showcase Page:</label>
       <select id="cardTheme">
@@ -113,48 +102,97 @@
 
 
 
-ion this week:</label>
+<div class="card">
 
-u note">Write a quick thank-you note</option>
-hout being asked">Do a helpful chore without being asked</option>
-c compliment">Give someone a specific compliment</option>
+      <h2>Part 2: Gratitude in Action</h2>
 
+      <label>Choose one way to show appreciation this week:</label>
 
-what is your plan?</label>
-ired placeholder="Write your specific plan here...">
+      <select id="actionChoice">
 
+        <option value="Write a quick thank-you note">Write a quick thank-you note</option>
 
+        <option value="Do a helpful chore without being asked">Do a helpful chore without being asked</option>
 
-/h2>
-help you handle stress?</label>
-perly with </textarea> -->
-required placeholder="Write 3-4 sentences..."></_________>
+        <option value="Give someone a specific compliment">Give someone a specific compliment</option>
 
+      </select>
 
- class="submit-btn">Build My Showcase Page!</button> below -->
-___________________________
+ 
 
+      <label>Who will you thank or help, and what is your plan?</label>
 
+      <input type="text" id="actionPlan" required placeholder="Write your specific plan here...">
 
+    </div>
 
+ 
 
+    <div class="card">
 
-"studentName").value.trim() || "6th Grade Coder",
-ardTheme").value,
-").value.trim(),
-.value.trim(),
-").value.trim(),
-.value.trim(),
+      <h2>Part 3: Short Reflection Paragraph</h2>
+
+      <label>How can practicing thankfulness help you handle stress?</label>
+
+      <!-- TODO 9: Close the textarea tag properly with </textarea> -->
+
+      <textarea id="reflectionText" rows="4" required placeholder="Write 3-4 sentences..."></textarea>
+
+        </div>
+
+ 
+
+    <!-- TODO 10: Add a <button type="submit" class="submit-btn">Build My Showcase Page!</button> below -->
+
+    <button type="submit" class="submit-btn">Build My Showcase Page!</button>
+
+  </form>
+
+ 
+
+  <script>
+
+    function saveAndOpenShowcase(event) {
+
+      event.preventDefault();
+
+      const data = {
+
+        studentName: document.getElementById("studentName").value.trim() || "6th Grade Coder",
+
+        cardTheme: document.getElementById("cardTheme").value,
+
+        item1: document.getElementById("item1").value.trim(),
+
+        why1: document.getElementById("why1").value.trim(),
+
+        item2: document.getElementById("item2").value.trim(),
+
+        why2: document.getElementById("why2").value.trim(),
+
         actionChoice: document.getElementById("actionChoice").value,
+
         actionPlan: document.getElementById("actionPlan").value.trim(),
+
         reflectionText: document.getElementById("reflectionText").value.trim()
+
       };
+
       localStorage.setItem("gratitudeJournalData", JSON.stringify(data));
+
       const params = new URLSearchParams(data).toString();
+
       // Links directly to the student showcase starter file!
+
       window.location.href = "starter_showcase.html?" + params;
+
     }
+
   </script>
 
+ 
+
 </body>
+
 </html>
+
