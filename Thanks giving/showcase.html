@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Gratitude Showcase Poster (Starter)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* TODO 1: Choose a soft background color for the showcase page (example: #e6fffa) */
+      background-color:  rgb(85, 85, 255);
+      color: #2d3748;
+      max-width: 820px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+
+    .showcase-banner {
+      background-color: #2c7a7b;
+      /* TODO 2: Change the banner text color to white */
+      color: white;
+      padding: 28px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    /* OFFICIAL BADGE INCLUDED IN SHOWCASE */
+    .badge-ribbon {
+      background-color: #fefcbf;
+      /* TODO 3: Style the badge border with 4px dashed #d69e2e */
+      border: 4px dashed #d69e2e;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .info-card {
+      background-color: white;
+      /* TODO 4: Add rounded corners (try 12px) */
+      border-radius:12px;
+      padding: 18px; 
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* COLORFUL CARD TOP BORDERS */
+    .card-pink { border-top: 8px solid #ed64a6; background-color: #fff5f7; }
+    .card-blue { border-top: 8px solid #4299e1; background-color: #ebf8ff; }
+    /* TODO 5: Give .card-orange a top border of 8px solid #ed8936 */
+    .card-orange { 8px solid #ed8936; background-color: #fffaf0; }
+
+    .full-card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 8px solid #2c7a7b;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #2c7a7b;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER -->
+  <div class="showcase-banner">
+    <h1 id="displayTitle">🌟 Gratitude Showcase 🌟</h1>
+    <!-- TODO 6: Add a <p id="displayDate"></p> tag below to show today's date -->
+    <p id="displayDate"></p>
+  </div>
+
+  <!-- INCLUDED GRATITUDE BADGE -->
+  <div class="badge-ribbon">
+    <!-- TODO 7: Wrap the badge title in <h2> and </h2> tags -->
+    <h2> 🏅 Official Gratitude Champion 🏅 </h2>
+    <p id="badgeText">Awarded for noticing everyday blessings and spreading kindness!</p>
+  </div>
+
+  <!-- COLORFUL CARDS GRID -->
+  <div class="card-grid">
+    <div class="info-card card-pink">
+      <h3>💖 Person, Place, or Thing</h3>
+      <p><strong id="outItem1">My Family & Friends</strong></p>
+      <p id="outWhy1">They always support me.</p>
+    </div>
+
+    <div class="info-card card-blue">
+      <h3>☀️ Everyday Moment</h3>
+      <p><strong id="outItem2">A Warm Breakfast</strong></p>
+      <p id="outWhy2">It gives me energy for school.</p>
+    </div>
+
+    <div class="info-card card-orange">
+      <h3>🤝 My Gratitude Mission</h3>
+      <p><strong>Goal:</strong> <span id="outActionChoice">Write a thank-you note</span></p>
+      <!-- TODO 8: Add <p><strong>Plan:</strong> <span id="outActionPlan">Thank my teacher</span></p> -->
+      <p><strong>Plan:</strong> <span id="outActionPlan">Thank my teacher</span></p>
+    </div>
+  </div>
+
+  <!-- REFLECTION CARD -->
+  <div class="full-card">
+    <h3>✍️ My Thankfulness Reflection</h3>
+    <p id="outReflection">Practicing thankfulness helps me stay positive and kind!</p>
+  </div>
+
+  <!-- TODO 9: Add an <a href="starter_journal_input.html" class="btn">⬅️ Back to Journal</a> link -->
+  <a href="starter_journal_input.html" class="btn">⬅️ Back to Journal</a>
+  <button class="btn" onclick="window.print()">🖨️ Print Showcase</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let savedData = {};
+    if (params.has("studentName")) {
+      params.forEach((value, key) => { savedData[key] = value; });
+    } else {
+      const local = localStorage.getItem("gratitudeJournalData");
+      if (local) { savedData = JSON.parse(local); }
+    }
+
+    if (savedData.studentName) {
+      document.getElementById("displayTitle").innerText = "🌟 " + savedData.studentName + "'s Gratitude Showcase 🌟";
+      document.getElementById("badgeText").innerHTML =
+        "Awarded to <strong>" + savedData.studentName + "</strong> for committing to: <em>" + (savedData.actionChoice || "spreading kindness") + "</em>!";
+    }
+
+     TODO 10: Set the text of "displayDate" to today's date using:
+     document.getElementById("displayDate").innerText = new Date().toDateString();
+    ____________________________________________________________________________
+
+    if (savedData.item1) document.getElementById("outItem1").innerText = savedData.item1;
+    if (savedData.why1) document.getElementById("outWhy1").innerText = savedData.why1;
+    if (savedData.item2) document.getElementById("outItem2").innerText = savedData.item2;
+    if (savedData.why2) document.getElementById("outWhy2").innerText = savedData.why2;
+    if (savedData.actionChoice) document.getElementById("outActionChoice").innerText = savedData.actionChoice;
+    if (savedData.actionPlan) document.getElementById("outActionPlan").innerText = savedData.actionPlan;
+    if (savedData.reflectionText) document.getElementById("outReflection").innerText = savedData.reflectionText;
+  </script>
+
+</body>
+</html>
