@@ -54,7 +54,19 @@
     .card-pink { border-top: 8px solid #ed64a6; background-color: #fff5f7; }
     .card-blue { border-top: 8px solid #4299e1; background-color: #ebf8ff; }
     /* TODO 5: Give .card-orange a top border of 8px solid #ed8936 */
-    .card-orange { 8px solid #ed8936; background-color: #fffaf0; }
+    .card-orange { border-color: 8px solid #ed8936; background-color: #fffaf0; }
+
+
+
+
+
+
+
+
+
+
+
+
 
     .full-card {
       background-color: white;
@@ -142,8 +154,9 @@
         "Awarded to <strong>" + savedData.studentName + "</strong> for committing to: <em>" + (savedData.actionChoice || "spreading kindness") + "</em>!";
     }
 
-     TODO 10: Set the text of "displayDate" to today's date using:
-     document.getElementById("displayDate").innerText = new Date().toDateString();
+     const today = new Date().toLocaleDateString("en-US", { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+    document.getElementById("displayDate").innerText = "Created on " + today;
     ____________________________________________________________________________
 
     if (savedData.item1) document.getElementById("outItem1").innerText = savedData.item1;
